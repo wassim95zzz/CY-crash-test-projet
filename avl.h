@@ -1,8 +1,8 @@
 /*
  * avl.h
  * Arbre AVL dont chaque noeud représente un accident.
- * Utilisé par YEAR_DATA pour savoir si un accident a déjà été compté.
- * Servira aussi plus tard au mode CRASH_DATA.
+ * Servira aux modes YEAR_DATA (savoir si un accident a déjà été compté)
+ * et CRASH_DATA (stocker les accidents).
  */
 
 #ifndef AVL_H

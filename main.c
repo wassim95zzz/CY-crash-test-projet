@@ -2,7 +2,8 @@
  * main.c
  * Point de départ du programme Crash Tech.
  * Rôle : vérifier les arguments puis lancer le mode demandé.
- * Pour l'instant seul le mode YEAR_DATA est terminé.
+ * Pour l'instant aucun mode n'est terminé : on a posé la lecture du fichier
+ * et l'arbre AVL.
  *
  * Utilisation : ./crashTech MODE fichier.csv
  * MODE vaut YEAR_DATA, AGE_DATA ou CRASH_DATA.
@@ -11,7 +12,6 @@
 #include <stdio.h>
 #include <string.h>
 #include "outils.h"
-#include "mode_annee.h"
 
 /* Affiche comment lancer le programme (utile quand les arguments sont faux). */
 void afficherUsage() {
@@ -35,7 +35,7 @@ int main(int argc, char *argv[]) {
 
     /* strcmp renvoie 0 quand les deux chaînes sont identiques */
     if (strcmp(argv[1], "YEAR_DATA") == 0) {
-        traiterModeAnnee(argv[2]);
+        printf("Le mode YEAR_DATA n'est pas encore disponible.\n");
     } else if (strcmp(argv[1], "AGE_DATA") == 0) {
         printf("Le mode AGE_DATA n'est pas encore disponible.\n");
     } else if (strcmp(argv[1], "CRASH_DATA") == 0) {
