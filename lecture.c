@@ -14,10 +14,6 @@ void arreterErreurLigne(int numero, char *message) {
     exit(1);
 }
 
-/*
- * Ouvre le fichier de données et saute la première ligne (l'en-tête).
- * Arrête le programme si le fichier est introuvable ou vide.
- */
 FILE *ouvrirFichier(char *nomFichier) {
     FILE *fichier = fopen(nomFichier, "r");
     char enTete[TAILLE_LIGNE];
@@ -46,11 +42,6 @@ int estLigneVide(char *texte) {
     return 1;
 }
 
-/*
- * Vérifie les valeurs dont le reste du programme a absolument besoin.
- * Si elles sont fausses on s'arrête, car on ne pourrait pas ranger la ligne :
- * l'année sert d'indice de tableau, et l'identifiant sert à fabriquer la clé.
- */
 void verifierLigne(Ligne *ligne, int numero) {
     if (ligne->annee < ANNEE_MIN || ligne->annee > ANNEE_MAX) {
         arreterErreurLigne(numero, "l'annee doit etre comprise entre 2005 et 2024");
@@ -60,11 +51,6 @@ void verifierLigne(Ligne *ligne, int numero) {
     }
 }
 
-/*
- * Remplace les codes inattendus par 0, qui veut dire "inconnu".
- * Ces codes servent ensuite d'indices de tableaux : grâce à cette fonction
- * on est sûr de ne jamais sortir d'un tableau (donc pas d'erreur de segmentation).
- */
 void normaliserLigne(Ligne *ligne) {
     if (ligne->typeUsager < 1 || ligne->typeUsager >= NB_TYPES) {
         ligne->typeUsager = 0;
@@ -81,11 +67,6 @@ void normaliserLigne(Ligne *ligne) {
     }
 }
 
-/*
- * Lit la prochaine ligne du fichier et range ses 9 valeurs dans "ligne".
- * "numero" est le numéro de la dernière ligne lue (utile pour les messages d'erreur).
- * Renvoie 1 si une ligne a été lue, 0 si on est arrivé à la fin du fichier.
- */
 int lireLigne(FILE *fichier, Ligne *ligne, int *numero) {
     char texte[TAILLE_LIGNE];
     int nbValeurs;
@@ -98,12 +79,6 @@ int lireLigne(FILE *fichier, Ligne *ligne, int *numero) {
         *numero = *numero + 1;
     } while (estLigneVide(texte));
 
-    /*
-     * %d lit un entier en base 10 ("00000008" donne bien 8).
-     * %7[^;] lit au plus 7 caractères jusqu'au prochain point-virgule :
-     * l'identifiant du véhicule peut être "1" comme "A01".
-     * sscanf renvoie le nombre de valeurs qu'il a réussi à lire.
-     */
     nbValeurs = sscanf(texte, "%d;%d;%7[^;];%d;%d;%d;%d;%d;%d",
                        &ligne->annee, &ligne->idAccident, ligne->idVehicule,
                        &ligne->place, &ligne->typeUsager, &ligne->gravite,
@@ -116,11 +91,6 @@ int lireLigne(FILE *fichier, Ligne *ligne, int *numero) {
     return 1;
 }
 
-/*
- * Calcule l'âge de la victime au moment de l'accident.
- * Renvoie AGE_INCONNU si l'année de naissance n'est pas renseignée (0000)
- * ou si le résultat est impossible (négatif ou trop grand).
- */
 unsigned char calculerAge(int annee, int anneeNaissance) {
     int age = annee - anneeNaissance;
 
@@ -130,11 +100,6 @@ unsigned char calculerAge(int annee, int anneeNaissance) {
     return age;
 }
 
-/*
- * Fabrique la clé unique d'un accident à partir de l'année et du collision_id.
- * Exemple : 2005 et 1 donnent 200500000001.
- * Ce nombre a 12 chiffres : il ne tient pas dans un int, d'où le long long.
- */
 long long calculerCle(int annee, int idAccident) {
     long long cle = annee;
 
