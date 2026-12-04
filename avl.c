@@ -15,8 +15,6 @@ int minimum(int a, int b) {
     }
     return b;
 }
-
-/* Renvoie le plus grand des deux entiers. */
 int maximum(int a, int b) {
     if (a > b) {
         return a;
@@ -24,11 +22,6 @@ int maximum(int a, int b) {
     return b;
 }
 
-/*
- * Crée un noeud sans fils, équilibré, avec une liste de véhicules vide
- * (vu au TD n°4, complété au TD n°6 avec le champ equilibre).
- * Arrête le programme si malloc échoue.
- */
 pArbre creerArbre(long long cle) {
     pArbre nouveau = malloc(sizeof(Arbre));
 
@@ -42,12 +35,6 @@ pArbre creerArbre(long long cle) {
     return nouveau;
 }
 
-/*
- * Cherche une clé dans l'arbre (vu au TD n°5 : recherche dans un ABR).
- * Renvoie l'adresse du noeud trouvé, ou NULL si la clé n'est pas dans l'arbre.
- * À chaque étape on élimine la moitié de l'arbre : à gauche si la clé
- * cherchée est plus petite, à droite si elle est plus grande.
- */
 pArbre recherche(pArbre a, long long cle) {
     if (a == NULL) {
         return NULL;
@@ -61,11 +48,6 @@ pArbre recherche(pArbre a, long long cle) {
     return recherche(a->fd, cle);
 }
 
-/*
- * Rotation simple à gauche (vu au TD n°6) : le fils droit (le pivot) monte
- * à la place de a, et a devient son fils gauche.
- * Sert quand l'arbre penche trop à droite. Renvoie la nouvelle racine.
- */
 pArbre RotationGauche(pArbre a) {
     pArbre pivot = a->fd;
     int eqA = a->equilibre;
@@ -78,12 +60,6 @@ pArbre RotationGauche(pArbre a) {
     pivot->equilibre = minimum(eqA - 2, minimum(eqA + eqPivot - 2, eqPivot - 1));
     return pivot;
 }
-
-/*
- * Rotation simple à droite (vu au TD n°6) : le fils gauche (le pivot) monte
- * à la place de a, et a devient son fils droit.
- * Sert quand l'arbre penche trop à gauche. Renvoie la nouvelle racine.
- */
 pArbre RotationDroite(pArbre a) {
     pArbre pivot = a->fg;
     int eqA = a->equilibre;
@@ -97,30 +73,16 @@ pArbre RotationDroite(pArbre a) {
     return pivot;
 }
 
-/*
- * Double rotation gauche (vu au TD n°6) : rotation droite du fils droit,
- * puis rotation gauche de a.
- * Sert quand a penche à droite mais que son fils droit penche à gauche.
- */
 pArbre DoubleRotationGauche(pArbre a) {
     a->fd = RotationDroite(a->fd);
     return RotationGauche(a);
 }
 
-/*
- * Double rotation droite (vu au TD n°6) : rotation gauche du fils gauche,
- * puis rotation droite de a.
- * Sert quand a penche à gauche mais que son fils gauche penche à droite.
- */
 pArbre DoubleRotationDroite(pArbre a) {
     a->fg = RotationGauche(a->fg);
     return RotationDroite(a);
 }
 
-/*
- * Choisit la rotation à faire selon l'équilibre de a et de son fils (vu au TD n°6).
- * Si l'équilibre est entre -1 et +1, l'arbre est déjà correct : on ne fait rien.
- */
 pArbre equilibrerAVL(pArbre a) {
     if (a->equilibre >= 2) {
         /* L'arbre penche à droite */
@@ -139,13 +101,6 @@ pArbre equilibrerAVL(pArbre a) {
     return a;
 }
 
-/*
- * Insère une clé dans l'AVL et renvoie la nouvelle racine (vu au TD n°6).
- * h indique au noeud parent si la hauteur du sous-arbre a changé :
- *   h = 0 : la hauteur n'a pas changé, rien à mettre à jour plus haut ;
- *   h = 1 ou -1 : le sous-arbre a grandi d'un niveau.
- * Si la clé existe déjà, l'arbre n'est pas modifié.
- */
 pArbre insertionAVL(pArbre a, long long cle, int *h) {
     if (a == NULL) {
         /* Place libre trouvée : on crée le noeud, le sous-arbre a grandi */
@@ -177,11 +132,6 @@ pArbre insertionAVL(pArbre a, long long cle, int *h) {
     return a;
 }
 
-/*
- * Libère tout l'arbre avec un parcours postfixe (vu au TD n°4) :
- * d'abord le fils gauche, puis le fils droit, puis le noeud lui-même.
- * On doit finir par le noeud, car c'est lui qui contient l'adresse de ses fils.
- */
 void libererArbre(pArbre a) {
     if (a != NULL) {
         libererArbre(a->fg);
