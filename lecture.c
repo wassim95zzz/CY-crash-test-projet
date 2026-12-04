@@ -1,14 +1,11 @@
-/*
- * lecture.c
- * Lecture du fichier de données, ligne par ligne.
- */
+
 
 #include <stdio.h>
 #include <stdlib.h>
 #include "lecture.h"
 #include "outils.h"
 
-/* Affiche une erreur en donnant le numéro de la ligne fautive, puis arrête le programme. */
+
 void arreterErreurLigne(int numero, char *message) {
     fprintf(stderr, "Erreur : ligne %d du fichier, %s\n", numero, message);
     exit(1);
@@ -22,14 +19,14 @@ FILE *ouvrirFichier(char *nomFichier) {
         fprintf(stderr, "Fichier demande : %s\n", nomFichier);
         arreterErreur("impossible d'ouvrir le fichier de donnees (nom ou chemin incorrect)");
     }
-    /* La première ligne contient les noms des colonnes : on la lit sans l'utiliser */
+
     if (fgets(enTete, TAILLE_LIGNE, fichier) == NULL) {
         arreterErreur("le fichier de donnees est vide");
     }
     return fichier;
 }
 
-/* Renvoie 1 si le texte ne contient que des espaces et des retours à la ligne, 0 sinon. */
+
 int estLigneVide(char *texte) {
     int i = 0;
 
@@ -71,7 +68,6 @@ int lireLigne(FILE *fichier, Ligne *ligne, int *numero) {
     char texte[TAILLE_LIGNE];
     int nbValeurs;
 
-    /* On avance jusqu'à la prochaine ligne non vide */
     do {
         if (fgets(texte, TAILLE_LIGNE, fichier) == NULL) {
             return 0;
@@ -103,8 +99,7 @@ unsigned char calculerAge(int annee, int anneeNaissance) {
 long long calculerCle(int annee, int idAccident) {
     long long cle = annee;
 
-    /* On met d'abord l'année dans un long long : sinon annee * 100000000
-       serait calculé en int et dépasserait sa valeur maximale */
+    
     cle = cle * FACTEUR_CLE + idAccident;
     return cle;
 }
