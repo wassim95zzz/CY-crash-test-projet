@@ -33,23 +33,15 @@
 #define NB_TYPES 4      /* 0 inconnu, 1 conducteur, 2 passager, 3 piéton */
 #define NB_GENRES 3     /* 0 inconnu, 1 masculin, 2 féminin */
 
-/*
- * Contenu d'une ligne du fichier (= une victime).
- * Il n'existe qu'une seule variable de ce type à la fois dans le programme,
- * on garde donc des int : c'est ce que sscanf attend avec %d.
- * Les petits types (unsigned char) sont utilisés dans les structures
- * qui existent en millions d'exemplaires.
- */
 typedef struct {
-    int annee;                              /* year */
-    int idAccident;                         /* collision_id */
-    char idVehicule[TAILLE_ID_VEHICULE];    /* vehicle_id (texte : "1" ou "A01") */
-    int place;                              /* location */
-    int typeUsager;                         /* user_type */
-    int gravite;                            /* severity */
-    int genre;                              /* gender */
-    int anneeNaissance;                     /* birth_year */
-    int trajet;                             /* purpose */
+    int annee;                              
+    int idAccident;                        
+    int place;                             
+    int typeUsager;                        
+    int gravite;                        
+    int genre;                            
+    int anneeNaissance;                  
+    int trajet;                            
 } Ligne;
 
 FILE *ouvrirFichier(char *nomFichier);
