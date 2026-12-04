@@ -10,11 +10,6 @@
 
 #include "lecture.h"
 
-/*
- * Un noeud de l'arbre = un accident (vu au TD n°4, champ equilibre ajouté au TD n°6).
- * equilibre = hauteur du sous-arbre droit - hauteur du sous-arbre gauche.
- * Il reste toujours entre -2 et +2 : un signed char (1 octet) suffit.
- */
 typedef struct arbre {
     long long cle;                  /* annee * 100000000 + collision_id */
     struct arbre *fg;               /* fils gauche : clés plus petites */
