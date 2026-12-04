@@ -36,6 +36,7 @@
 typedef struct {
     int annee;                              
     int idAccident;                        
+    char idVehicule[TAILLE_ID_VEHICULE];
     int place;                             
     int typeUsager;                        
     int gravite;                        
