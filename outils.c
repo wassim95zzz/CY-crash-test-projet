@@ -7,22 +7,11 @@
 #include <stdlib.h>
 #include "outils.h"
 
-/*
- * Affiche un message d'erreur clair puis arrête le programme.
- * exit(1) signale au système que le programme s'est mal terminé.
- * Le sujet n'oblige pas à libérer la mémoire quand on s'arrête sur une erreur.
- */
 void arreterErreur(char *message) {
     fprintf(stderr, "Erreur : %s\n", message);
     exit(1);
 }
 
-/*
- * Affiche le message, puis redemande un nombre entier tant qu'il n'est pas
- * compris entre min et max. Renvoie le nombre saisi.
- * On lit toute la ligne avec fgets puis on la décode avec sscanf : si
- * l'utilisateur tape des lettres, on redemande au lieu de boucler à l'infini.
- */
 int lireEntier(char *message, int min, int max) {
     char saisie[TAILLE_SAISIE];
     int valeur = min;
