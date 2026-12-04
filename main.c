@@ -13,7 +13,7 @@
 #include <string.h>
 #include "outils.h"
 
-/* Affiche comment lancer le programme (utile quand les arguments sont faux). */
+
 void afficherUsage() {
     printf("Utilisation : ./crashTech MODE fichier.csv\n");
     printf("Modes possibles :\n");
