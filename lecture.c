@@ -1,16 +1,14 @@
-
-
 #include <stdio.h>
 #include <stdlib.h>
 #include "lecture.h"
 #include "outils.h"
-
 
 void arreterErreurLigne(int numero, char *message) {
     fprintf(stderr, "Erreur : ligne %d du fichier, %s\n", numero, message);
     exit(1);
 }
 
+/* ouvre le fichier en lecture et saute la ligne d'en-tete */
 FILE *ouvrirFichier(char *nomFichier) {
     FILE *fichier = fopen(nomFichier, "r");
     char enTete[TAILLE_LIGNE];
@@ -26,7 +24,6 @@ FILE *ouvrirFichier(char *nomFichier) {
     return fichier;
 }
 
-
 int estLigneVide(char *texte) {
     int i = 0;
 
@@ -39,6 +36,7 @@ int estLigneVide(char *texte) {
     return 1;
 }
 
+/* l'annee sert d'indice de tableau et l'id sert a la cle : une mauvaise valeur arrete tout */
 void verifierLigne(Ligne *ligne, int numero) {
     if (ligne->annee < ANNEE_MIN || ligne->annee > ANNEE_MAX) {
         arreterErreurLigne(numero, "l'annee doit etre comprise entre 2005 et 2024");
@@ -48,6 +46,7 @@ void verifierLigne(Ligne *ligne, int numero) {
     }
 }
 
+/* un code hors limites devient 0 (inconnu) pour ne jamais sortir d'un tableau */
 void normaliserLigne(Ligne *ligne) {
     if (ligne->typeUsager < 1 || ligne->typeUsager >= NB_TYPES) {
         ligne->typeUsager = 0;
@@ -58,12 +57,13 @@ void normaliserLigne(Ligne *ligne) {
     if (ligne->genre < 1 || ligne->genre >= NB_GENRES) {
         ligne->genre = 0;
     }
-    /* Le sujet indique que -1 et 0 veulent dire "non renseigné" */
+
     if (ligne->trajet < 0 || ligne->trajet > 99) {
         ligne->trajet = 0;
     }
 }
 
+/* lit la prochaine ligne non vide ; renvoie 0 a la fin du fichier */
 int lireLigne(FILE *fichier, Ligne *ligne, int *numero) {
     char texte[TAILLE_LIGNE];
     int nbValeurs;
@@ -75,6 +75,7 @@ int lireLigne(FILE *fichier, Ligne *ligne, int *numero) {
         *numero = *numero + 1;
     } while (estLigneVide(texte));
 
+    /* %7[^;] : id du vehicule en texte (ex. "A01"), 7 caracteres max */
     nbValeurs = sscanf(texte, "%d;%d;%7[^;];%d;%d;%d;%d;%d;%d",
                        &ligne->annee, &ligne->idAccident, ligne->idVehicule,
                        &ligne->place, &ligne->typeUsager, &ligne->gravite,
@@ -96,10 +97,11 @@ unsigned char calculerAge(int annee, int anneeNaissance) {
     return age;
 }
 
+/* cle = annee * 100000000 + id (12 chiffres, trop grand pour un int)
+   on passe d'abord en long long sinon la multiplication deborde */
 long long calculerCle(int annee, int idAccident) {
     long long cle = annee;
 
-    
     cle = cle * FACTEUR_CLE + idAccident;
     return cle;
 }

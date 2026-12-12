@@ -1,19 +1,14 @@
-/*
- * avl.h
- * Arbre AVL dont chaque noeud représente un accident.
- * Servira aux modes YEAR_DATA (savoir si un accident a déjà été compté)
- * et CRASH_DATA (stocker les accidents).
- */
-
 #ifndef AVL_H
 #define AVL_H
 
-#include "lecture.h"
+#include "vehicules.h"
 
 typedef struct arbre {
-    long long cle;                  /* annee * 100000000 + collision_id */
-    struct arbre *fg;               /* fils gauche : clés plus petites */
-    struct arbre *fd;               /* fils droit : clés plus grandes */
+    long long cle;
+    struct arbre *fg;
+    struct arbre *fd;
+    ChainonVehicule *vehicules;
+    /* hauteur(droit) - hauteur(gauche), reste entre -2 et 2 */
     signed char equilibre;
 } Arbre;
 

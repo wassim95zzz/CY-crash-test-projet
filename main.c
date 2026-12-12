@@ -1,18 +1,9 @@
-/*
- * main.c
- * Point de départ du programme Crash Tech.
- * Rôle : vérifier les arguments puis lancer le mode demandé.
- * Pour l'instant aucun mode n'est terminé : on a posé la lecture du fichier
- * et l'arbre AVL.
- *
- * Utilisation : ./crashTech MODE fichier.csv
- * MODE vaut YEAR_DATA, AGE_DATA ou CRASH_DATA.
- */
-
 #include <stdio.h>
 #include <string.h>
 #include "outils.h"
-
+#include "mode_annee.h"
+#include "mode_age.h"
+#include "mode_accident.h"
 
 void afficherUsage() {
     printf("Utilisation : ./crashTech MODE fichier.csv\n");
@@ -22,21 +13,20 @@ void afficherUsage() {
     printf("  CRASH_DATA : detail d'un accident\n");
 }
 
-
+/* argv[1] = le mode, argv[2] = le fichier : on lance le mode demande */
 int main(int argc, char *argv[]) {
-    
+
     if (argc != 3) {
         afficherUsage();
         arreterErreur("il faut exactement 2 arguments : le mode puis le fichier");
     }
 
-    
     if (strcmp(argv[1], "YEAR_DATA") == 0) {
-        printf("Le mode YEAR_DATA n'est pas encore disponible.\n");
+        traiterModeAnnee(argv[2]);
     } else if (strcmp(argv[1], "AGE_DATA") == 0) {
-        printf("Le mode AGE_DATA n'est pas encore disponible.\n");
+        traiterModeAge(argv[2]);
     } else if (strcmp(argv[1], "CRASH_DATA") == 0) {
-        printf("Le mode CRASH_DATA n'est pas encore disponible.\n");
+        traiterModeAccident(argv[2]);
     } else {
         afficherUsage();
         arreterErreur("mode inconnu");
